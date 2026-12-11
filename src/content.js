@@ -8,7 +8,7 @@ export const STAGES = [
     id: 1,
     title: 'Meet the knee',
     tagline: 'The hinge that carries you everywhere',
-    card: { cn: '膝关节', pinyin: 'xī guānjié', en: 'Knee joint', fact: 'Fat Tigers Can Swim Quickly: Femur, Tibia, Cartilage, Synovium, Quadriceps.' },
+    card: { cn: '膝关节', pinyin: 'xī guānjié', en: 'Knee joint', fact: 'Five parts: femur, tibia, cartilage, synovium, quadriceps.' },
     slides: [
       { type: 'talk', title: 'Hi, I’m Mochi!', text: [
         'We have 10 short stages to go. Each one takes a few minutes, ends with a mini quiz, and wins you a photocard.',
@@ -19,17 +19,10 @@ export const STAGES = [
         'The bone ends are covered in cartilage: a smooth, rubbery coating, like the non-stick layer on a pan.',
       ] },
       { type: 'knee', mode: 'healthy', title: 'Tap each part of a healthy knee' },
-      { type: 'memory', title: 'Memory trick: the 5 knee parts', sentence: 'Fat Tigers Can Swim Quickly', items: [
-        ['F', 'Femur', 'thigh bone, on top'],
-        ['T', 'Tibia', 'shin bone, underneath'],
-        ['C', 'Cartilage', 'non-stick coating'],
-        ['S', 'Synovium', 'lining that makes the joint oil'],
-        ['Q', 'Quadriceps', 'thigh muscles, the shock absorbers'],
-      ], tip: 'Picture a chubby tiger zooming through water, from top to bottom of the knee.' },
     ],
     quiz: [
       { q: 'What does cartilage do?', options: ['Connects muscle to bone', 'Lets the bone ends glide smoothly', 'Makes blood cells', 'Holds the kneecap on'], a: 1, why: 'Cartilage is the smooth, rubbery coating on the bone ends: the non-stick layer.' },
-      { q: 'In “Fat Tigers Can Swim Quickly”, what does Q stand for?', options: ['Quick bone', 'Quadriceps', 'Quality of life', 'Quiz'], a: 1, why: 'Q = Quadriceps, the thigh muscles that absorb shock.' },
+      { q: 'Which part is the shin bone?', options: ['Femur', 'Tibia', 'Synovium', 'Quadriceps'], a: 1, why: 'The tibia is the shin bone, underneath. The femur (thigh bone) sits on top.' },
       { q: 'What does the synovium do?', options: ['Lines the joint and makes its lubricating fluid', 'It is the shin bone', 'It is a type of cartilage', 'It is a nerve'], a: 0, why: 'The synovium is the lining of the joint: the knee’s oil pump.' },
     ],
   },
@@ -37,20 +30,13 @@ export const STAGES = [
     id: 2,
     title: 'When the knee wears out',
     tagline: 'What osteoarthritis actually does',
-    card: { cn: '骨关节炎', pinyin: 'gǔ guānjié yán', en: 'Osteoarthritis', fact: 'Cats Often Sit Snugly, Quietly: the 5 OA changes.' },
+    card: { cn: '骨关节炎', pinyin: 'gǔ guānjié yán', en: 'Osteoarthritis', fact: 'OA damages the whole joint, not just the cartilage.' },
     slides: [
       { type: 'talk', title: 'Osteo + arthr + itis', text: [
         'Osteo = bone, arthr = joint, itis = inflammation.',
         'Osteoarthritis (OA) is when the whole knee joint slowly breaks down. It isn’t just one worn part: the whole system is struggling.',
       ] },
       { type: 'knee', mode: 'oa', title: 'Tap each change in an OA knee' },
-      { type: 'memory', title: 'Memory trick: the 5 OA changes', sentence: 'Cats Often Sit Snugly, Quietly', items: [
-        ['C', 'Cartilage wears thin', 'so the joint space narrows'],
-        ['O', 'Osteophytes', 'bony spurs at the edges'],
-        ['S', 'Sclerosis', 'the bone under the cartilage hardens'],
-        ['S', 'Synovitis', 'the joint lining gets inflamed'],
-        ['Q', 'Quadriceps weaken', 'less shock absorbing'],
-      ], tip: 'An old cat sitting quietly by the fire, stiff knees and all.' },
       { type: 'cycle', title: 'The vicious cycle', steps: ['Knee hurts', 'Person moves less', 'Thigh muscles get weaker', 'More load lands on the joint', 'More damage and more pain'], note: 'Exercise breaks this loop. That’s a big reason it works.' },
       { type: 'talk', title: 'Plot twist: the X-ray lies (a bit)', text: [
         'Some people have scary X-rays and little pain. Others have mild X-rays and lots of pain.',
@@ -71,7 +57,7 @@ export const STAGES = [
     id: 3,
     title: 'The big question',
     tagline: 'Why rehab, and what exactly are we asking?',
-    card: { cn: '康复', pinyin: 'kāngfù', en: 'Rehabilitation', fact: 'PICO = Who? What? Versus what? So what?' },
+    card: { cn: '康复', pinyin: 'kāngfù', en: 'Rehabilitation', fact: 'PICO: Population, Intervention, Comparison, Outcomes.' },
     slides: [
       { type: 'split', title: 'Three dead ends', intro: 'Why don’t doctors just fix it?', items: [
         ['1', 'No cure pill', 'There is no “disease-modifying drug”: nothing stops or reverses the damage.'],
@@ -82,29 +68,29 @@ export const STAGES = [
         'Rehabilitation = everything except pills and surgery: exercise, weight loss, education, physio machines, braces, acupuncture and more.',
         'There are lots of options, and they aren’t equally good. That’s exactly her research question.',
       ] },
-      { type: 'memory', title: 'PICO: shape the question', sentence: 'Who? What? Versus what? So what?', items: [
+      { type: 'split', title: 'PICO: shape the question', intro: 'PICO is a fill-in template for a research question. It works for any disease, like the required fields on a bug-report ticket.', items: [
         ['P', 'Population', 'Who? Adults with knee OA'],
         ['I', 'Intervention', 'What? Rehab approaches'],
         ['C', 'Comparison', 'Versus what? No treatment, fake treatment, or another treatment'],
         ['O', 'Outcomes', 'So what? Pain, function, quality of life'],
-      ], tip: 'PICO works for any disease. It’s like the required fields on a bug-report ticket.' },
-      { type: 'memory', title: 'The 3 outcomes we judge', sentence: 'Pain, Fun, Life', items: [
-        ['P', 'Pain', 'how much it hurts'],
-        ['F', 'Function', 'what you can do: stairs, walking, standing up'],
-        ['L', 'Quality of Life', 'how life feels overall'],
-      ], tip: 'A good knee means less Pain, more Fun, a better Life.' },
+      ] },
+      { type: 'split', title: 'The 3 outcomes we judge', items: [
+        ['1', 'Pain', 'how much it hurts'],
+        ['2', 'Function', 'what you can do: stairs, walking, standing up'],
+        ['3', 'Quality of Life', 'how life feels overall'],
+      ] },
     ],
     quiz: [
       { q: 'Why is rehab the first-line treatment?', options: ['It’s the most expensive', 'No cure pill, painkillers only mask pain, and surgery is a last resort', 'Doctors don’t like surgery', 'Patients prefer it'], a: 1, why: 'The three dead ends: no disease-modifying drug, NSAIDs only mask pain, TKA is major surgery.' },
-      { q: 'In PICO, “Versus what?” is which letter?', options: ['P', 'I', 'C', 'O'], a: 2, why: 'C = Comparison: what the treatment is tested against.' },
-      { q: 'Which is NOT one of the three outcomes (Pain, Fun, Life)?', options: ['Pain', 'Physical function', 'Quality of life', 'Cartilage thickness'], a: 3, why: 'She judges pain, physical function and quality of life, not X-ray changes.' },
+      { q: 'Which PICO letter means “what the treatment is tested against”?', options: ['P', 'I', 'C', 'O'], a: 2, why: 'C = Comparison: what the treatment is tested against.' },
+      { q: 'Which is NOT one of the three outcomes?', options: ['Pain', 'Physical function', 'Quality of life', 'Cartilage thickness'], a: 3, why: 'She judges pain, physical function and quality of life, not X-ray changes.' },
     ],
   },
   {
     id: 4,
     title: 'How science tests things',
     tagline: 'A/B tests, fake treatments and super-studies',
-    card: { cn: '随机对照试验', pinyin: 'suíjī duìzhào shìyàn', en: 'Randomised controlled trial', fact: 'Real Science Grows: RCT → Systematic review → Guideline.' },
+    card: { cn: '随机对照试验', pinyin: 'suíjī duìzhào shìyàn', en: 'Randomised controlled trial', fact: 'Evidence builds up: RCTs → systematic reviews → guidelines.' },
     slides: [
       { type: 'abtest', title: 'The RCT = an A/B test on patients' },
       { type: 'talk', title: 'The fake treatment', text: [
@@ -120,17 +106,12 @@ export const STAGES = [
         ['Systematic reviews', 'Find every trial and combine the numbers. Cochrane = the strictest reviewers.', 'The test report'],
         ['Guidelines', 'Expert panels turn the reviews into “do this / don’t do this”.', 'The release decision'],
       ] },
-      { type: 'memory', title: 'Memory trick: the evidence layers', sentence: 'Real Science Grows', items: [
-        ['R', 'RCTs', 'the experiments'],
-        ['S', 'Systematic reviews', 'combine the experiments'],
-        ['G', 'Guidelines', 'the final advice'],
-      ], tip: 'Science grows from the bottom up. Each layer is only as strong as the one below.' },
-      { type: 'memory', title: 'The 5 guideline groups', sentence: 'Only A Nice Elegant Cat', items: [
-        ['O', 'OARSI', 'international OA experts'],
-        ['A', 'ACR', 'USA (2019, updated 2026)'],
-        ['N', 'NICE', 'UK, the strict one'],
-        ['E', 'EULAR', 'Europe'],
-        ['C', 'China', 'Chinese 2019 guideline'],
+      { type: 'split', title: 'The 5 guideline groups', items: [
+        ['1', 'OARSI', 'international OA experts'],
+        ['2', 'ACR', 'USA (2019, updated 2026)'],
+        ['3', 'NICE', 'UK, the strict one'],
+        ['4', 'EULAR', 'Europe'],
+        ['5', 'China', 'Chinese 2019 guideline'],
       ] },
       { type: 'talk', title: 'How sure are we? GRADE', text: [
         'Reviewers rate how confident they are in each result: high, moderate, low or very low.',
@@ -140,7 +121,7 @@ export const STAGES = [
     quiz: [
       { q: 'Why are patients split into groups at random?', options: ['To save money', 'So both groups are alike, and any difference comes from the treatment', 'Because doctors can’t decide', 'It’s faster'], a: 1, why: 'Randomising spreads age, weight and motivation evenly, just like an A/B test.' },
       { q: 'Why is exercise hard to test against a fake version?', options: ['Exercise is too cheap', 'People know they are exercising, so it can’t be blinded', 'Gyms don’t allow it', 'It’s too dangerous'], a: 1, why: 'You can’t fake exercise without people noticing.' },
-      { q: '“Real Science Grows” stands for…', options: ['Rest, Sleep, Grow', 'RCT, Systematic review, Guideline', 'Rehab, Surgery, GRADE', 'Running, Swimming, Gym'], a: 1, why: 'Evidence builds from trials, to reviews, to guidelines.' },
+      { q: 'What does a systematic review do?', options: ['Runs one new experiment', 'Finds every trial on a question and combines the numbers', 'Writes the final advice for doctors', 'Measures one patient’s pain'], a: 1, why: 'Trials come first, reviews combine them, and guidelines turn the reviews into advice.' },
       { q: 'Who decides the GRADE certainty rating?', options: ['Patients', 'The researchers writing the review, using fixed rules', 'Drug companies', 'Hospitals'], a: 1, why: 'Reviewers follow a set rulebook and downgrade for each problem.' },
     ],
   },
@@ -163,37 +144,37 @@ export const STAGES = [
         'MCID = the smallest change a patient actually notices. For pain it’s about 10–15 points.',
         '4 points is real in the data, but nobody feels it, like a page loading 2 ms faster. 13 points is right at the “yes, I notice” line.',
       ] },
-      { type: 'memory', title: 'Memory trick: the measuring tools', sentence: 'Very Wise Kids Score Six', items: [
-        ['V', 'VAS / NRS', '“rate your pain” 0–100 or 0–10'],
-        ['W', 'WOMAC', 'the main knee questionnaire'],
-        ['K', 'KOOS', 'bigger knee questionnaire'],
-        ['S', 'SF-36 / EQ-5D', 'general quality of life'],
-        ['S', 'Six-minute walk', 'how far you walk: really measured'],
+      { type: 'split', title: 'The measuring tools', items: [
+        ['1', 'VAS / NRS', '“rate your pain” 0–100 or 0–10'],
+        ['2', 'WOMAC', 'the main knee questionnaire'],
+        ['3', 'KOOS', 'bigger knee questionnaire'],
+        ['4', 'SF-36 / EQ-5D', 'general quality of life'],
+        ['5', 'Six-minute walk', 'how far you walk: really measured'],
       ] },
-      { type: 'memory', title: 'Effect size in 3 numbers', sentence: '2 – 5 – 8: Small, Medium, Great', items: [
+      { type: 'split', title: 'Effect size in 3 numbers', intro: 'Effect size puts results from different scales into one common unit.', items: [
         ['0.2', 'Small', 'barely there'],
         ['0.5', 'Medium', 'clearly there'],
         ['0.8', 'Large', 'big deal'],
-      ], tip: 'Effect size puts results from different scales into one common unit.' },
+      ] },
     ],
     quiz: [
       { q: 'Group A’s average pain is 60 and group B’s is 47. How many points better is B?', options: ['47', '13', '60', '107'], a: 1, why: '60 − 47 = 13 points.' },
       { q: 'A treatment lowers pain by 4 points out of 100. Is that a win for patients?', options: ['Yes, any drop is great', 'Probably not: it’s below the MCID, so patients won’t notice', 'It makes pain worse', 'Only if it’s expensive'], a: 1, why: 'The MCID for pain is about 10–15 points.' },
-      { q: 'In “Very Wise Kids Score Six”, W is…', options: ['Weight', 'WOMAC, the main knee questionnaire', 'Walking', 'Water'], a: 1, why: 'W = WOMAC: 24 questions on pain, stiffness and function.' },
+      { q: 'What is WOMAC?', options: ['A weight-loss drug', 'The main knee questionnaire', 'A walking test', 'A guideline group'], a: 1, why: 'WOMAC: 24 questions on pain, stiffness and function.' },
     ],
   },
   {
     id: 6,
     title: 'Exercise: the main character',
     tagline: 'The treatment with the strongest evidence',
-    card: { cn: '运动疗法', pinyin: 'yùndòng liáofǎ', en: 'Exercise therapy', fact: '13, 13, high five: pain, function, quality of life.' },
+    card: { cn: '运动疗法', pinyin: 'yùndòng liáofǎ', en: 'Exercise therapy', fact: 'Exercise: about 13 points less pain on a 0–100 scale.' },
     slides: [
       { type: 'talk', title: 'The biggest study in the report', text: [
         'The 2024 Cochrane review combined 139 trials with 12,468 people. That’s about as much evidence as medicine ever gets.',
       ] },
       { type: 'bars', title: 'Exercise vs no special treatment (points better, out of 100)', rows: [
         { label: 'Pain', value: 13 }, { label: 'Function', value: 13 }, { label: 'Quality of life', value: 5 },
-      ], max: 20, note: 'Memory trick: “13, 13, high five.”' },
+      ], max: 20, note: 'Pain and function improve about 13 points; quality of life about 5.' },
       { type: 'talk', title: 'Which exercise wins?', text: [
         'Surprise: the type barely matters. Strength training, walking, cycling, swimming and tai chi all worked about equally.',
         'The real rule: the best exercise is the one you keep doing.',
@@ -205,7 +186,7 @@ export const STAGES = [
       { type: 'versus', title: 'Surgery vs gym (Denmark, 100 people)', left: { name: 'Knee replacement', points: ['Bigger improvement after 1 year', 'More serious complications'] }, right: { name: 'Exercise + education only', points: ['Also improved a lot', 'Most didn’t need surgery that year'] }, verdict: 'Surgery vs gym, and the gym held up. This trial led to GLA:D, an exercise-and-education programme used in several countries.' },
     ],
     quiz: [
-      { q: 'What does “13, 13, high five” help you remember?', options: ['Exercise gives about 13 points less pain, 13 better function and 5 better quality of life', 'Exercise 13 minutes a day', '13 trials', 'Five exercises'], a: 0, why: 'The Cochrane 2024 result, on 0–100 scales.' },
+      { q: 'In the big Cochrane review, how much did exercise lower pain?', options: ['About 13 points out of 100', 'About 50 points', 'Not at all', 'About 1 point'], a: 0, why: 'About 13 points for pain, about 13 for function and about 5 for quality of life, on 0–100 scales.' },
       { q: 'Which type of exercise is clearly best?', options: ['Only weight lifting', 'Only swimming', 'No clear winner: the one you stick with', 'Only running'], a: 2, why: 'Cochrane found no clear difference between types.' },
       { q: 'What did the Danish surgery trial show?', options: ['Exercise is useless', 'Surgery won, but the exercise group improved too and most didn’t need surgery that year', 'Everyone needed surgery', 'Surgery had no complications'], a: 1, why: '“Surgery vs gym, and the gym held up.”' },
     ],
@@ -214,7 +195,7 @@ export const STAGES = [
     id: 7,
     title: 'Weight loss & the fat factor',
     tagline: 'Less load, less inflammation',
-    card: { cn: '减重', pinyin: 'jiǎn zhòng', en: 'Weight loss', fact: 'Load & Leptin: fat hurts the knee two ways.' },
+    card: { cn: '减重', pinyin: 'jiǎn zhòng', en: 'Weight loss', fact: 'Fat hurts the knee two ways: load and inflammation.' },
     slides: [
       { type: 'fat', title: 'Fat hurts the knee in two ways' },
       { type: 'talk', title: 'Way 1: load', text: [
@@ -226,16 +207,11 @@ export const STAGES = [
         'They travel in the blood and keep low-grade inflammation simmering in the joint, which damages cartilage.',
         'Extra: that’s why overweight people also get more OA in their hands, which carry no body weight.',
       ] },
-      { type: 'memory', title: 'Memory trick', sentence: 'Load & Leptin', items: [
-        ['L', 'Load', 'more weight = more pressure on the hinge'],
-        ['L', 'Leptin (adipokines)', 'chemicals from fat that inflame the joint'],
-      ], tip: 'Two Ls, two ways fat hurts.' },
       { type: 'bars', title: 'IDEA trial: pain drop after 18 months', rows: [
         { label: 'Exercise only', value: 28 }, { label: 'Diet only', value: 27 }, { label: 'Diet + exercise', value: 45 },
       ], max: 50, unit: '%', note: '454 overweight people. Diet + exercise lost about 11% of body weight.' },
       { type: 'talk', title: 'More is better', text: [
         'The more weight lost, the better people felt: 10% was clearly helpful, 20% was even better.',
-        'Memory trick: “10 is good, 20 is great.”',
       ] },
       { type: 'talk', title: 'The modern twist: weight-loss jabs', text: [
         'Semaglutide is a weekly weight-loss injection from the same family as Ozempic and Wegovy, called GLP-1 drugs.',
@@ -243,26 +219,21 @@ export const STAGES = [
       ] },
     ],
     quiz: [
-      { q: '“Load & Leptin” means…', options: ['Fat adds pressure on the knee and releases inflammatory chemicals', 'Lift weights and eat less', 'Two types of exercise', 'Two painkillers'], a: 0, why: 'Mechanical load plus inflammatory adipokines like leptin.' },
+      { q: 'What are the two ways fat hurts the knee?', options: ['Fat adds pressure on the knee and releases inflammatory chemicals', 'Lift weights and eat less', 'Two types of exercise', 'Two painkillers'], a: 0, why: 'Mechanical load plus inflammatory adipokines like leptin.' },
       { q: 'In the IDEA trial, which group had the biggest pain drop?', options: ['Exercise only', 'Diet only', 'Diet + exercise', 'All the same'], a: 2, why: 'Diet + exercise cut pain by 45%.' },
-      { q: 'How much weight loss is “great”?', options: ['1%', '20%', '0%', 'It doesn’t matter'], a: 1, why: '10 is good, 20 is great.' },
+      { q: 'Compared with losing 10% of body weight, losing 20%…', options: ['Helped even more', 'Made things worse', 'Made no difference', 'Damaged the knee'], a: 0, why: 'The more weight lost, the better: 10% clearly helped, 20% helped even more.' },
     ],
   },
   {
     id: 8,
     title: 'The support squad',
     tagline: 'Education, tai chi, pools and apps',
-    card: { cn: '太极拳', pinyin: 'tàijíquán', en: 'Tai chi', fact: 'Every Wise Elder: Exercise, Weight loss, Education.' },
+    card: { cn: '太极拳', pinyin: 'tàijíquán', en: 'Tai chi', fact: 'The core three: exercise, weight loss, education.' },
     slides: [
       { type: 'talk', title: 'Education: the user manual', text: [
         'Education means teaching patients what OA is and how to manage it. On its own it barely changes pain.',
         'But many patients think exercise will “wear out” the knee, so they rest it, which makes it worse. Education fixes that belief and keeps them moving. Europe’s guideline ranks it number 1.',
       ] },
-      { type: 'memory', title: 'The core three', sentence: 'Every Wise Elder', items: [
-        ['E', 'Exercise', 'the main treatment'],
-        ['W', 'Weight loss', 'if overweight'],
-        ['E', 'Education', 'keeps the other two going'],
-      ], tip: 'Every wise elder with knee OA does all three.' },
       { type: 'talk', title: 'Tai chi and Baduanjin', text: [
         'Slow, flowing Chinese exercises. In a 204-person trial, tai chi worked as well as physiotherapy, and mood improved more.',
         'But most studies are small, so the US guideline changed it from “strongly recommended” to “consider” in 2026.',
@@ -276,7 +247,7 @@ export const STAGES = [
     ],
     quiz: [
       { q: 'Why is education a core treatment if it barely helps alone?', options: ['It’s cheap', 'It fixes false beliefs and keeps people exercising and losing weight', 'Doctors like talking', 'It reduces pain by 50%'], a: 1, why: 'Like a user manual: little alone, but it makes the rest work.' },
-      { q: '“Every Wise Elder” stands for…', options: ['Exercise, Weight loss, Education', 'Eat, Walk, Exercise', 'Elbow, Wrist, Elbow', 'Electro, Water, Exercise'], a: 0, why: 'The core three treatments.' },
+      { q: 'What are the three core treatments?', options: ['Exercise, weight loss, education', 'Painkillers, braces, surgery', 'Massage, laser, TENS', 'Rest, ice, surgery'], a: 0, why: 'Everyone with knee OA should get all three.' },
       { q: 'Why did the US guideline downgrade tai chi?', options: ['It stopped working', 'Most studies are small, so certainty is low', 'It’s dangerous', 'It’s too popular'], a: 1, why: 'Lower certainty, not lower benefit.' },
     ],
   },
@@ -284,22 +255,22 @@ export const STAGES = [
     id: 9,
     title: 'Debated & the duds',
     tagline: 'Where experts argue, and what doesn’t work',
-    card: { cn: '针灸', pinyin: 'zhēnjiǔ', en: 'Acupuncture', fact: 'Tired Unicorns Wobble: TENS, Ultrasound, Wedge insoles don’t work.' },
+    card: { cn: '针灸', pinyin: 'zhēnjiǔ', en: 'Acupuncture', fact: 'TENS, ultrasound and wedge insoles didn’t help.' },
     slides: [
       { type: 'talk', title: 'Passive treatments', text: [
         'These are done to the patient, not by the patient. They feel like “real treatment”, but the evidence is mostly weak or mixed.',
       ] },
-      { type: 'memory', title: 'The duds: tested and didn’t help', sentence: 'Tired Unicorns Wobble', items: [
-        ['T', 'TENS', 'electric tingles through skin pads. Added nothing to exercise.'],
-        ['U', 'Ultrasound therapy', 'sound waves to heat tissue. Too few good trials.'],
-        ['W', 'Wedge insoles', 'tilted shoe inserts. No better than flat ones.'],
-      ], tip: 'A sleepy unicorn wobbling around: it doesn’t get anywhere.' },
-      { type: 'memory', title: 'The debated ones', sentence: 'All Bunnies Love Massages', items: [
-        ['A', 'Acupuncture', 'trials disagree, and guidelines split'],
-        ['B', 'Braces', 'evidence inconclusive'],
-        ['L', 'Laser & shockwave', 'nice averages, messy studies'],
-        ['M', 'Massage & manual therapy', 'no extra benefit on top of exercise'],
-      ], tip: 'Mochi approves of this one.' },
+      { type: 'split', title: 'The duds: tested and didn’t help', items: [
+        ['1', 'TENS', 'electric tingles through skin pads. Added nothing to exercise.'],
+        ['2', 'Ultrasound therapy', 'sound waves to heat tissue. Too few good trials.'],
+        ['3', 'Wedge insoles', 'tilted shoe inserts. No better than flat ones.'],
+      ] },
+      { type: 'split', title: 'The debated ones', items: [
+        ['1', 'Acupuncture', 'trials disagree, and guidelines split'],
+        ['2', 'Braces', 'evidence inconclusive'],
+        ['3', 'Laser & shockwave', 'nice averages, messy studies'],
+        ['4', 'Massage & manual therapy', 'no extra benefit on top of exercise'],
+      ] },
       { type: 'versus', title: 'The acupuncture split', left: { name: 'China (480 people)', points: ['Real electroacupuncture helped more people than fake', '60% vs 47%'] }, right: { name: 'Australia (282 people)', points: ['Real acupuncture no better than fake', 'No difference'] }, verdict: 'Why? Fake needles are hard to fake convincingly, expectations differ between cultures, and the trials used different methods.' },
       { type: 'grid', title: 'Who says what' },
       { type: 'talk', title: 'Why do guidelines disagree?', text: [
@@ -308,7 +279,7 @@ export const STAGES = [
       ] },
     ],
     quiz: [
-      { q: '“Tired Unicorns Wobble” lists the treatments that…', options: ['Work best', 'Don’t work: TENS, Ultrasound, Wedge insoles', 'Are debated', 'Need surgery'], a: 1, why: 'The duds.' },
+      { q: 'Which treatments were tested and didn’t help?', options: ['Exercise and weight loss', 'TENS, ultrasound and wedge insoles', 'Tai chi and swimming', 'Education'], a: 1, why: 'These are the duds.' },
       { q: 'A patient wants wedge insoles instead of exercise. What do you say?', options: ['Great idea', 'Wedge insoles were no better than flat ones; exercise is what works', 'Wear two pairs', 'Only on weekends'], a: 1, why: 'Wedge insoles flopped. Exercise is the core.' },
       { q: 'Which guideline says do NOT offer acupuncture?', options: ['China', 'NICE (UK)', 'ACR (USA)', 'All of them'], a: 1, why: 'NICE says no; ACR says consider; China says yes.' },
       { q: 'Why do all guidelines agree on exercise but not acupuncture?', options: ['Exercise evidence is solid; acupuncture trials conflict', 'Exercise is newer', 'Acupuncture is illegal', 'Random chance'], a: 0, why: 'Strong evidence brings agreement; shaky evidence brings different verdicts.' },
@@ -318,7 +289,7 @@ export const STAGES = [
     id: 10,
     title: 'Final stage: the big answer',
     tagline: 'Put it all together and explain it',
-    card: { cn: '膝关节置换', pinyin: 'xī guānjié zhìhuàn', en: 'Knee replacement', fact: 'Pink Queens Make Amazing Cupcakes: your 60-second explanation.' },
+    card: { cn: '膝关节置换', pinyin: 'xī guānjié zhìhuàn', en: 'Knee replacement', fact: 'Core treatment first. Surgery only if that fails.' },
     slides: [
       { type: 'pyramid', title: 'The stepped-care pyramid', note: 'Everyone starts at the base. Add-ons for some. Surgery only if severe symptoms continue despite proper core treatment.' },
       { type: 'talk', title: 'Around surgery', text: [
@@ -334,18 +305,18 @@ export const STAGES = [
       { type: 'talk', title: 'The answer in one breath', text: [
         'Exercise of any type gives the strongest improvement in pain and function. Weight loss adds a boost for overweight patients. Education keeps both going. Quality of life improves too, but less. The rest is optional, debated, or doesn’t work.',
       ] },
-      { type: 'memory', title: 'Explain it in 60 seconds', sentence: 'Pink Queens Make Amazing Cupcakes', items: [
-        ['P', 'Problem', 'Knee OA is common, and there’s no cure pill.'],
-        ['Q', 'Question', 'Which rehab works for pain, function and quality of life?'],
-        ['M', 'Method', 'Guidelines, Cochrane reviews and big trials.'],
-        ['A', 'Answer', 'Exercise + weight loss + education. The rest is weak or debated.'],
-        ['C', 'Caveat', 'The gains are moderate and depend on sticking with it.'],
-      ], tip: 'Say one sentence for each letter and you’ve explained the whole report.' },
+      { type: 'split', title: 'Explain it in 60 seconds', intro: 'Say one sentence for each step and you’ve explained the whole report.', items: [
+        ['1', 'Problem', 'Knee OA is common, and there’s no cure pill.'],
+        ['2', 'Question', 'Which rehab works for pain, function and quality of life?'],
+        ['3', 'Method', 'Guidelines, Cochrane reviews and big trials.'],
+        ['4', 'Answer', 'Exercise + weight loss + education. The rest is weak or debated.'],
+        ['5', 'Caveat', 'The gains are moderate and depend on sticking with it.'],
+      ] },
     ],
     quiz: [
-      { q: 'What sits at the base of the pyramid?', options: ['Surgery', 'Acupuncture and braces', 'Exercise, weight loss and education', 'TENS'], a: 2, why: 'Every Wise Elder: the core is for everyone.' },
-      { q: 'Which outcome improves the least?', options: ['Pain', 'Physical function', 'Quality of life', 'All equally'], a: 2, why: 'Remember “13, 13, high five”: quality of life is the 5.' },
-      { q: 'In “Pink Queens Make Amazing Cupcakes”, what is C?', options: ['Cartilage', 'Caveat: gains are moderate and depend on sticking with it', 'Cure', 'China'], a: 1, why: 'Always end with the caveat.' },
+      { q: 'What sits at the base of the pyramid?', options: ['Surgery', 'Acupuncture and braces', 'Exercise, weight loss and education', 'TENS'], a: 2, why: 'Exercise, weight loss and education are for everyone.' },
+      { q: 'Which outcome improves the least?', options: ['Pain', 'Physical function', 'Quality of life', 'All equally'], a: 2, why: 'Quality of life improved about 5 points, versus about 13 for pain and function.' },
+      { q: 'What should your explanation always end with?', options: ['A list of bones', 'The caveat: gains are moderate and depend on sticking with it', 'A cure', 'Surgery for everyone'], a: 1, why: 'Always end with the caveat.' },
       { q: 'What is the biggest practical challenge with exercise?', options: ['It’s dangerous', 'Keeping people doing it long term', 'It’s expensive', 'It needs surgery first'], a: 1, why: 'Benefits fade when people stop.' },
     ],
   },

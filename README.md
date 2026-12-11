@@ -20,4 +20,4 @@ npm run build    # production build in dist/
 All lesson text, quizzes and photocards are in `src/content.js`. Each stage has `slides`, `quiz` and `card`.
 A slide's text that starts with `Extra: ` is shown as a "Bonus fact, not in the PDF" note.
 
-Slide types: `talk`, `knee` (interactive diagram), `pain` (0–100 slider), `abtest`, `flip`, `bars`, `pyramid`, `grid`, `split`, `memory` (mnemonic with tap-to-reveal letters), `cycle`, `pipeline`, `versus`, `fat`.
+Slide types: `talk`, `knee` (interactive diagram), `pain` (0–100 slider), `abtest`, `flip`, `bars`, `pyramid`, `grid`, `split`, `cycle`, `pipeline`, `versus`, `fat`.
