@@ -202,6 +202,17 @@ th:first-child{text-align:left}
 .cert p{max-width:52ch}
 .cstars{font-weight:800;color:var(--pink)}
 .c1{position:absolute;top:16px;left:18px}.c2{position:absolute;top:26px;right:24px}
+/* memory */
+.msent{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(22px,5vw,30px);line-height:1.25;background:var(--lav2);border-radius:18px;padding:12px 16px;margin-bottom:8px}
+.msent b{color:var(--pink);font-size:1.2em}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mtile{display:flex;gap:10px;align-items:center;text-align:left;min-height:64px;padding:10px 12px;border-radius:18px;border:2px solid var(--line);background:#fff}
+.mtile .ml{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;color:#fff;background:linear-gradient(135deg,var(--pink),var(--lav))}
+.mtile .mt{display:flex;flex-direction:column;line-height:1.25}
+.mtile .mt small{color:var(--mute);font-size:14px}
+.mtile .hid{font-weight:800;color:var(--pink2);font-size:20px}
+.mtile.open{border-color:var(--pink2);background:var(--blush)}
+.mtip{margin-top:12px;background:#fff8dc;border-radius:14px;padding:10px 12px}
 /* cycle */
 .cchain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;align-items:center}
 .cchain li{position:relative;display:flex;gap:10px;align-items:center;width:min(100%,420px);background:var(--blush);border-radius:16px;padding:10px 14px;font-weight:700;margin-bottom:26px}
@@ -236,7 +247,7 @@ th:first-child{text-align:left}
 .fgrid figcaption b{display:block;font-family:"Baloo 2",sans-serif;font-size:19px;color:var(--pink)}
 @media (prefers-reduced-motion:no-preference){.fload{animation:press 1.6s ease-in-out infinite}}
 @keyframes press{50%{transform:translateY(6px)}}
-@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid svg{max-height:200px}}
+@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid svg{max-height:200px}.mtiles{grid-template-columns:minmax(0,1fr)}.mtile{min-height:56px}}
 /* mobile polish */
 @media(max-width:560px){
   body{font-size:16px}
@@ -248,4 +259,5 @@ th:first-child{text-align:left}
 
 /* long words never spill out */
 body{overflow-wrap:break-word}
-h1,h2,.stagetitle b,.sitem b,.chip,.vside,.player,.cchain li,.opt,.fback,.explain{overflow-wrap:anywhere}
+h1,h2,.stagetitle b,.sitem b,.chip,.vside,.player,.cchain li,.opt,.fback,.explain,.msent,.mtile .mt{overflow-wrap:anywhere}
+.mtile .mt{min-width:0}

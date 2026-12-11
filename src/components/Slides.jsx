@@ -181,6 +181,32 @@ export function Split({ s }) {
   )
 }
 
+export function Memory({ s }) {
+  const [open, setOpen] = useState({})
+  const n = Object.keys(open).length
+  const words = s.sentence.split(' ')
+  return (
+    <div className="memory">
+      <h2>{s.title}</h2>
+      <p className="msent" aria-label={s.sentence}>
+        {words.map((w, i) => /[A-Za-z0-9]/.test(w[0])
+          ? <span key={i}><b>{w[0]}</b>{w.slice(1)} </span>
+          : <span key={i}>{w} </span>)}
+      </p>
+      <p className="count">Tap each letter to reveal it. {n} of {s.items.length}{n === s.items.length ? '. Now say it out loud!' : ''}</p>
+      <div className="mtiles">
+        {s.items.map(([l, t, m], i) => (
+          <button key={i} type="button" className={`mtile${open[i] ? ' open' : ''}`} aria-expanded={!!open[i]} onClick={() => setOpen(v => ({ ...v, [i]: true }))}>
+            <span className="ml">{l}</span>
+            {open[i] ? <span className="mt"><b>{t}</b><small>{m}</small></span> : <span className="mt hid">?</span>}
+          </button>
+        ))}
+      </div>
+      {s.tip && <p className="mtip"><span aria-hidden="true">💡 </span>{s.tip}</p>}
+    </div>
+  )
+}
+
 export function Cycle({ s }) {
   return (
     <div className="cycle">
@@ -275,6 +301,7 @@ export function Fat({ s }) {
 
 export function SlideView({ s }) {
   switch (s.type) {
+    case 'memory': return <Memory s={s} />
     case 'cycle': return <Cycle s={s} />
     case 'pipeline': return <Pipeline s={s} />
     case 'versus': return <Versus s={s} />
