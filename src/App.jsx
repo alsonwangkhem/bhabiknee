@@ -64,11 +64,11 @@ function MapScreen({ save, unlocked, open, cert, reset }) {
         <Mochi mood={done === 10 ? 'cheer' : 'happy'} size={110} />
         <div>
           <h1>BhabiKnee</h1>
-          <p>10 bite-sized stages on knee osteoarthritis and how to treat it. Clear each stage to win a photocard.</p>
+          <p>Welcome! Here you’ll learn all about knee osteoarthritis and how it’s treated, in 10 bite-sized stages. Finish each one to win a photocard to keep.</p>
           <div className="prog" role="progressbar" aria-valuemin={0} aria-valuemax={10} aria-valuenow={done}>
             <i style={{ width: `${done * 10}%` }} />
           </div>
-          <p className="progtxt">{done === 10 ? 'All stages cleared!' : `${done} of 10 stages cleared`}</p>
+          <p className="progtxt">{done === 10 ? 'You cleared every stage!' : `${done} of 10 stages cleared`}</p>
         </div>
       </section>
 
@@ -99,7 +99,7 @@ function MapScreen({ save, unlocked, open, cert, reset }) {
 function RestartBtn({ reset }) {
   const [ask, setAsk] = useState(false)
   return ask
-    ? <span className="confirm">Erase all stars and cards? <button type="button" className="ghost" onClick={() => { reset(); setAsk(false) }}>Yes, restart</button><button type="button" className="ghost" onClick={() => setAsk(false)}>Cancel</button></span>
+    ? <span className="confirm">This will erase all your stars and photocards. Are you sure? <button type="button" className="ghost" onClick={() => { reset(); setAsk(false) }}>Yes, restart</button><button type="button" className="ghost" onClick={() => setAsk(false)}>Cancel</button></span>
     : <button type="button" className="ghost" onClick={() => setAsk(true)}>Restart progress</button>
 }
 
@@ -165,8 +165,8 @@ function Quiz({ stage, onDone }) {
       </div>
       <div className="feedback" aria-live="polite">
         {pick !== null && (right
-          ? <div className="ok"><Mochi mood="cheer" size={54} /><div><b>Yes!</b><p>{q.why}</p></div></div>
-          : <div className="no"><Mochi mood="think" size={54} /><div><b>Not quite. Try another one.</b></div></div>)}
+          ? <div className="ok"><Mochi mood="cheer" size={54} /><div><b>Yes, that’s right!</b><p>{q.why}</p></div></div>
+          : <div className="no"><Mochi mood="think" size={54} /><div><b>Not quite, but that’s okay! Have another try.</b></div></div>)}
       </div>
       {right && <button type="button" className="go" onClick={next}>{k < stage.quiz.length - 1 ? 'Next question' : 'Finish stage'}</button>}
     </div>
@@ -203,8 +203,8 @@ function Reward({ stage, stars, next, map }) {
       <Confetti />
       <h1>Stage {stage.id} cleared!</h1>
       <div className="bigstars">{[1, 2, 3].map(k => <Star key={k} on={k <= stars} size={44} />)}</div>
-      <p>{stars === 3 ? 'Perfect, no mistakes!' : stars === 2 ? 'Great job!' : 'Cleared! Replay any time for 3 stars.'}</p>
-      <p className="newcard">New photocard unlocked</p>
+      <p>{stars === 3 ? 'Perfect, not a single mistake!' : stars === 2 ? 'Great job, you did so well!' : 'You did it! You can replay any time to try for 3 stars.'}</p>
+      <p className="newcard">You unlocked a new photocard!</p>
       <Photocard stage={stage} />
       <div className="navrow">
         <button type="button" className="ghost" onClick={map}>Map</button>
@@ -218,7 +218,7 @@ function Binder({ save, back }) {
   return (
     <main className="binder">
       <div className="stagehead"><button type="button" className="ghost" onClick={back}>← Map</button><div className="stagetitle"><b>Photocard binder</b></div><span /></div>
-      <p className="center">Each card is a key term in Chinese, pinyin and English.</p>
+      <p className="center">Each card holds one key word from a stage, written in Chinese, pinyin and English.</p>
       <div className="bgrid">
         {STAGES.map(s => save.done[s.id]
           ? <Photocard key={s.id} stage={s} small />
@@ -234,7 +234,7 @@ function Cert({ save, setName, back }) {
   return (
     <main className="certpage">
       <div className="stagehead"><button type="button" className="ghost" onClick={back}>← Map</button><span /><span /></div>
-      {done < 10 ? <div className="card center"><Mochi mood="think" /><p>Clear all 10 stages to unlock your certificate. {10 - done} to go.</p></div> : <>
+      {done < 10 ? <div className="card center"><Mochi mood="think" /><p>Finish all 10 stages to unlock your certificate. Only {10 - done} to go!</p></div> : <>
         <label className="namefield" htmlFor="nm">Your name on the certificate
           <input id="nm" value={save.name} onChange={e => setName(e.target.value)} placeholder="Type your name" maxLength={40} />
         </label>

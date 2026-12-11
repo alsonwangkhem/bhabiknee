@@ -8,8 +8,10 @@ export function Talk({ s }) {
       <div className="bubble">
         <h2>{s.title}</h2>
         {s.text.map((t, i) => t.startsWith('Extra: ')
-          ? <p key={i} className="extra"><span className="tag">Bonus fact, not in the PDF</span>{t.slice(7)}</p>
-          : <p key={i}>{t}</p>)}
+          ? <p key={i} className="extra"><span className="tag">Bonus fact (not from your report)</span>{t.slice(7)}</p>
+          : t.startsWith('Relax: ')
+            ? <p key={i} className="extra relax"><span className="tag">Good to know, no need to memorize</span>{t.slice(7)}</p>
+            : <p key={i}>{t}</p>)}
       </div>
       <Mochi mood={s.title.includes('!') ? 'cheer' : 'happy'} size={84} />
     </div>
@@ -26,7 +28,7 @@ export function Knee({ s }) {
   return (
     <div className="kneeslide">
       <h2>{s.title}</h2>
-      <p className="count">Found {n} of {parts.length}{n === parts.length ? '. All found!' : ''}</p>
+      <p className="count">Found {n} of {parts.length}{n === parts.length ? '. You found them all!' : ''}</p>
       <div className="kneegrid">
         <KneeSVG mode={s.mode} active={active} onPick={pick} />
         <div>
@@ -38,7 +40,7 @@ export function Knee({ s }) {
             ))}
           </div>
           <div className="explain" aria-live="polite">
-            {cur ? <><b>{cur.label}</b><p>{cur.text}</p></> : <p>Tap a part of the knee, or a button.</p>}
+            {cur ? <><b>{cur.label}</b><p>{cur.text}</p></> : <p>Tap any part of the knee picture, or one of the buttons, to learn what it does.</p>}
           </div>
         </div>
       </div>
@@ -50,11 +52,11 @@ export function Pain() {
   const before = 55
   const [after, setAfter] = useState(42)
   const diff = before - after
-  const verdict = diff <= 0 ? 'No improvement.' : diff < 10 ? 'Real, but too small for most patients to notice (below the MCID).' : diff <= 15 ? 'Around the MCID: patients start to notice this.' : 'A big, clearly noticeable improvement.'
+  const verdict = diff <= 0 ? 'No improvement here.' : diff < 10 ? 'It’s real, but too small for most people to feel (it’s below the MCID).' : diff <= 15 ? 'Right around the MCID: this is where people start to feel the difference.' : 'A big improvement that people can clearly feel!'
   return (
     <div className="pain">
-      <h2>Slide to see what a points difference looks like</h2>
-      <p>The no-exercise group averages <b>55</b>. Move the slider to set the exercise group’s average.</p>
+      <h2>Try it yourself: what does a difference in points look like?</h2>
+      <p>The group who didn’t exercise rates their pain <b>55</b> on average. Move the slider to choose the exercise group’s average, and see how big the difference is.</p>
       <div className="scale">
         <div className="track" />
         <div className="mark before" style={{ left: `${before}%` }}><span>No exercise<br />{before}</span></div>
@@ -85,15 +87,15 @@ export function ABTest({ s }) {
   return (
     <div className="ab">
       <h2>{s.title}</h2>
-      {step === 0 && <><p>24 people with knee OA sign up. Different ages, weights and moods.</p><div className="pool">{people.map(dot)}</div>
-        <button type="button" className="go" onClick={() => setStep(1)}>Randomise them</button></>}
+      {step === 0 && <><p>24 people with knee OA sign up for a study. Everyone is a little different: different ages, different weights, different moods.</p><div className="pool">{people.map(dot)}</div>
+        <button type="button" className="go" onClick={() => setStep(1)}>Split them up at random</button></>}
       {step >= 1 && <>
-        <p>A coin flip puts each person into a group, so both groups end up alike. That way, any difference later comes from the treatment.</p>
+        <p>Each person is put into a group by something like a coin flip, so both groups end up with a similar mix of people. That way, if one group does better later, we know it’s because of the treatment and not just luck.</p>
         <div className="groups">
-          <div className="grp"><b>Group A: exercise</b><div className="pool">{A.map(dot)}</div>{step === 2 && <div className="res"><i style={{ width: '42%' }} />Avg pain 42</div>}</div>
-          <div className="grp ctrl"><b>Group B: control</b><div className="pool">{B.map(dot)}</div>{step === 2 && <div className="res"><i style={{ width: '55%' }} />Avg pain 55</div>}</div>
+          <div className="grp"><b>Group A: exercise</b><div className="pool">{A.map(dot)}</div>{step === 2 && <div className="res"><i style={{ width: '42%' }} />Average pain 42</div>}</div>
+          <div className="grp ctrl"><b>Group B: no exercise (the “control”)</b><div className="pool">{B.map(dot)}</div>{step === 2 && <div className="res"><i style={{ width: '55%' }} />Average pain 55</div>}</div>
         </div>
-        {step === 1 ? <button type="button" className="go" onClick={() => setStep(2)}>Fast-forward 12 weeks</button>
+        {step === 1 ? <button type="button" className="go" onClick={() => setStep(2)}>Jump ahead 12 weeks</button>
           : <p className="win"><Sparkle size={14} /> Group A hurts 13 points less. Group B, the “control” group, shows what would have happened without exercise, so we can see what the exercise itself did.</p>}
       </>}
     </div>
@@ -127,7 +129,7 @@ export function Bars({ s }) {
         <div key={i} className="brow">
           <span className="bl">{r.label}</span>
           <div className="bt"><i style={{ width: `${(r.value / s.max) * 100}%`, animationDelay: `${i * 0.15}s` }} /></div>
-          <b>{r.value}{s.unit || ''}</b>
+          <b>{r.shown || `${r.value}${s.unit || ''}`}</b>
         </div>
       ))}
       {s.note && <p className="note">{s.note}</p>}
@@ -139,10 +141,10 @@ export function Pyramid({ s }) {
   return (
     <div className="pyr">
       <h2>{s.title}</h2>
-      <div className="tier t3"><b>Surgery</b><span>knee replacement, only if severe and the rest failed</span></div>
-      <div className="tier t2"><b>Add-ons for some</b><span>walking stick, brace, heat or cold, tai chi, pool, maybe acupuncture</span></div>
-      <div className="tier t1"><b>Core for everyone</b><span>exercise + weight loss (if overweight) + education</span></div>
-      <div className="skip"><b>Skip:</b> TENS, ultrasound therapy, wedge insoles</div>
+      <div className="tier t3"><b>3. Surgery</b><span>refer for a surgical check only if severe symptoms continue after a proper try of the core, and keep up rehab before and after</span></div>
+      <div className="tier t2"><b>2. Add-ons for some</b><span>walking aids, braces, heat or cold, and other extras when the core isn’t enough</span></div>
+      <div className="tier t1"><b>1. Core for everyone</b><span>education + a personal, progressive exercise plan (on land, in a pool, tai chi or online) + losing at least 5–10% of body weight if overweight</span></div>
+      <div className="skip"><b>Best to skip:</b> TENS, ultrasound therapy, wedge insoles</div>
       {s.note && <p className="note">{s.note}</p>}
     </div>
   )
@@ -153,12 +155,48 @@ export function Grid({ s }) {
   return (
     <div className="gridslide">
       <h2>{s.title}</h2>
-      <p>The top rows match everywhere. Lower down the colours clash. That clash is the controversy.</p>
+      <p>Look at the top rows: every guideline agrees. Further down, the colours start to clash, and that clash is exactly where the experts disagree.</p>
+      <p className="count">“–” means that guideline doesn’t cover it for knee OA. ACR shows its 2026 update.</p>
       <div className="gwrap">
         <table>
           <thead><tr><th>Treatment</th>{GRID.cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
           <tbody>{GRID.rows.map(([n, v]) => <tr key={n}><th>{n}</th>{v.map((x, i) => <td key={i}><span className={`pill p${x === '-' ? 'D' : x}`}>{L[x]}</span></td>)}</tr>)}</tbody>
         </table>
+      </div>
+    </div>
+  )
+}
+
+export function Table({ s }) {
+  return (
+    <div className="gridslide">
+      <h2>{s.title}</h2>
+      {s.intro && <p>{s.intro}</p>}
+      <div className="gwrap">
+        <table>
+          <thead><tr>{s.cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
+          <tbody>{s.rows.map(([n, ...v]) => <tr key={n}><th>{n}</th>{v.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      {s.note && <p className="note">{s.note}</p>}
+    </div>
+  )
+}
+
+// Short forms. Each item: [short, full form, what it means, memorize the full form?]
+export function Abbr({ s }) {
+  return (
+    <div className="abbr">
+      <h2>{s.title}</h2>
+      <p className="count">{s.intro || 'A quick review of the short forms from this stage.'}</p>
+      <div className="agrid">
+        {s.items.map(([short, full, meaning, learn], i) => (
+          <div key={i} className={`aitem${learn ? ' learn' : ''}`}>
+            <div className="atop"><b>{short}</b><span className="abadge">{learn ? 'Memorize the full form' : 'Just know what it means'}</span></div>
+            <p className="afull">{full}</p>
+            {meaning && <p className="amean">{meaning}</p>}
+          </div>
+        ))}
       </div>
     </div>
   )
@@ -193,7 +231,7 @@ export function Memory({ s }) {
           ? <span key={i}><b>{w[0]}</b>{w.slice(1)} </span>
           : <span key={i}>{w} </span>)}
       </p>
-      <p className="count">Tap each letter to reveal it. {n} of {s.items.length}{n === s.items.length ? '. Now say it out loud!' : ''}</p>
+      <p className="count">Tap each letter to see what it stands for. {n} of {s.items.length}{n === s.items.length ? '. Now try saying it out loud!' : ''}</p>
       <div className="mtiles">
         {s.items.map(([l, t, m], i) => (
           <button key={i} type="button" className={`mtile${open[i] ? ' open' : ''}`} aria-expanded={!!open[i]} onClick={() => setOpen(v => ({ ...v, [i]: true }))}>
@@ -214,7 +252,7 @@ export function Cycle({ s }) {
       <ol className="cchain">
         {s.steps.map((t, i) => <li key={i} style={{ animationDelay: `${i * 0.12}s` }}><span className="cn">{i + 1}</span>{t}</li>)}
       </ol>
-      <p className="cloop"><span aria-hidden="true">↻ </span>…and back to step 1. Round and round.</p>
+      <p className="cloop"><span aria-hidden="true">↻ </span>…and then it starts all over again from step 1, round and round.</p>
       {s.note && <p className="cnote">{s.note}</p>}
     </div>
   )
@@ -225,13 +263,13 @@ export function Pipeline({ s }) {
   return (
     <div className="pipeline">
       <h2>{s.title}</h2>
-      <p className="count">Read it from the bottom up.</p>
+      <p className="count">Start at the bottom and read upwards.</p>
       <div className="players">
         {layers.map(([name, desc, an], i) => (
           <div key={i}>
             <div className={`player lv${layers.length - i}`}>
               <b>{name}</b><p>{desc}</p>
-              {an && <span className="pan">Like: {an}</span>}
+              {an && <span className="pan">It’s like {an}</span>}
             </div>
             {i < layers.length - 1 && <div className="parrow" aria-hidden="true">▲</div>}
           </div>
@@ -252,7 +290,7 @@ export function Versus({ s }) {
     <div className="versus">
       <h2>{s.title}</h2>
       <div className="vgrid">{side(s.left, 'l')}<span className="vs" aria-hidden="true">VS</span>{side(s.right, 'r')}</div>
-      {s.verdict && <p className="verdict"><b>Verdict: </b>{s.verdict}</p>}
+      {s.verdict && <p className="verdict"><b>The takeaway: </b>{s.verdict}</p>}
     </div>
   )
 }
@@ -275,7 +313,7 @@ export function Fat({ s }) {
             </g>
             <text x="150" y="136" fontSize="13" fontWeight="800" fill="#ff5c9a">squish!</text>
           </svg>
-          <figcaption><b>1. Load</b>More weight presses harder on the cartilage with every step.</figcaption>
+          <figcaption><b>1. Load</b>More body weight presses harder on the cartilage with every step you take.</figcaption>
         </figure>
         <figure>
           <svg viewBox="0 0 200 220" role="img" aria-label="Chemistry: a fat cell sends adipokines through the blood to the knee">
@@ -292,7 +330,7 @@ export function Fat({ s }) {
             <text x="160" y="173" textAnchor="middle" fontSize="13" fontWeight="800" fill="#3b2a35">knee</text>
             <text x="100" y="212" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ff5c9a">adipokines (e.g. leptin)</text>
           </svg>
-          <figcaption><b>2. Chemistry</b>Fat cells release adipokines that keep the joint inflamed.</figcaption>
+          <figcaption><b>2. Chemistry</b>Fat cells send out messengers called adipokines that keep the joint inflamed.</figcaption>
         </figure>
       </div>
     </div>
@@ -315,6 +353,8 @@ export function SlideView({ s }) {
     case 'pyramid': return <Pyramid s={s} />
     case 'grid': return <Grid s={s} />
     case 'split': return <Split s={s} />
+    case 'table': return <Table s={s} />
+    case 'abbr': return <Abbr s={s} />
     default: return null
   }
 }

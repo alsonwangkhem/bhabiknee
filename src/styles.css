@@ -57,7 +57,7 @@ main,header{position:relative;z-index:1}
 /* stage */
 .stagehead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:6px 0 14px}
 .stagetitle{text-align:center;line-height:1.15}.stagetitle small{display:block;color:var(--mute);font-weight:800;font-size:13px}.stagetitle b{font-size:20px}
-.steps{display:flex;gap:4px;align-items:center}
+.steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .steps span{width:10px;height:10px;border-radius:50%;background:#f7d8e6}
 .steps span.on{background:var(--pink)}
 .steps .q{width:auto;height:auto;border-radius:999px;padding:0 6px;font-size:12px;font-weight:800;color:#fff;background:#f7d8e6}
@@ -73,6 +73,17 @@ main,header{position:relative;z-index:1}
 .bubble p:last-child{margin:0}
 .extra{background:#fff;border-radius:14px;padding:10px 12px;border:2px dashed var(--lav)}
 .tag{display:block;font-size:12px;font-weight:800;color:var(--lav)}
+.extra.relax{border-color:#9fd8b8}.extra.relax .tag{color:#3f9a6b}
+/* short forms */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}
+.aitem{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;min-width:0}
+.aitem.learn{border-color:var(--pink2);background:var(--blush)}
+.atop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.atop b{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--pink);overflow-wrap:anywhere}
+.abadge{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:#e8f6ee;color:#3f9a6b}
+.aitem.learn .abadge{background:var(--pink);color:#fff}
+.afull{margin:4px 0 0;font-weight:800}
+.amean{margin:2px 0 0;font-size:15px;color:var(--mute)}
 @media(max-width:560px){.talk{flex-direction:column;align-items:center}.bubble{border-radius:22px 22px 22px 6px}}
 /* knee */
 .count{color:var(--pink);font-weight:800;font-size:15px}
@@ -125,7 +136,7 @@ input[type=range]{width:100%;margin:14px 0;accent-color:var(--pink);height:32px}
 @media (prefers-reduced-motion:no-preference){.fcard.open{animation:flip .3s}}
 @keyframes flip{from{transform:rotateY(80deg)}}
 /* bars */
-.brow{display:grid;grid-template-columns:120px minmax(0,1fr) 50px;gap:10px;align-items:center;margin:12px 0}
+.brow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;margin:12px 0}
 .bl{font-weight:700}
 .bt{background:var(--blush);border-radius:999px;height:26px;overflow:hidden}
 .bt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--lav))}
