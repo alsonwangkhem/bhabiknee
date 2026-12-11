@@ -82,12 +82,12 @@ export const STAGES = [
         'Rehabilitation = everything except pills and surgery: exercise, weight loss, education, physio machines, braces, acupuncture and more.',
         'There are lots of options, and they aren’t equally good. That’s exactly your research question.',
       ] },
-      { type: 'memory', title: 'PICO: shape the question', sentence: 'Who? What? Versus what? So what?', items: [
-        ['P', 'Population', 'Who? Adults with knee OA'],
-        ['I', 'Intervention', 'What? Rehab approaches'],
-        ['C', 'Comparison', 'Versus what? No treatment, fake treatment, or another treatment'],
-        ['O', 'Outcomes', 'So what? Pain, function, quality of life'],
-      ], tip: 'PICO works for any disease. It’s like the required fields on a bug-report ticket.' },
+      { type: 'memory', title: 'PICO: turning one big question into four easy ones', sentence: 'Who? What? Versus what? So what?', items: [
+        ['P', 'Population', 'Who? The people we want to help: adults with knee OA'],
+        ['I', 'Intervention', 'What? The treatment we’re trying: rehab like exercise, weight loss and education'],
+        ['C', 'Comparison', 'Versus what? What we compare it with: no treatment, a fake treatment, or a different treatment'],
+        ['O', 'Outcomes', 'So what? How we know it helped: less pain, easier movement, a better life'],
+      ], tip: '“What helps sore knees?” is a big, fuzzy question. PICO gently breaks it into four small, clear ones, so every study is asking the same thing. It works for any illness, not just knees.' },
       { type: 'memory', title: 'The 3 outcomes we judge', sentence: 'Pain, Fun, Life', items: [
         ['P', 'Pain', 'how much it hurts'],
         ['F', 'Function', 'what you can do: stairs, walking, standing up'],
@@ -103,10 +103,10 @@ export const STAGES = [
   {
     id: 4,
     title: 'How science tests things',
-    tagline: 'A/B tests, fake treatments and super-studies',
+    tagline: 'Fair tests, fake treatments and super-studies',
     card: { cn: '随机对照试验', pinyin: 'suíjī duìzhào shìyàn', en: 'Randomised controlled trial', fact: 'Real Science Grows: RCT → Systematic review → Guideline.' },
     slides: [
-      { type: 'abtest', title: 'The RCT = an A/B test on patients' },
+      { type: 'abtest', title: 'The RCT: a fair test on real patients' },
       { type: 'talk', title: 'The fake treatment', text: [
         'A placebo or sham is a fake treatment: a sugar pill, needles that don’t go in, or a switched-off machine.',
         'It measures the “I’m being cared for, so I feel better” effect, so scientists can subtract it.',
@@ -116,9 +116,9 @@ export const STAGES = [
         'The catch: you can’t blind exercise. People know they’re working out, and their expectations can nudge results.',
       ] },
       { type: 'pipeline', title: 'How evidence is built', layers: [
-        ['RCTs', 'Single experiments: the raw data', 'Each test case'],
-        ['Systematic reviews', 'Find every trial and combine the numbers. Cochrane = the strictest reviewers.', 'The test report'],
-        ['Guidelines', 'Expert panels turn the reviews into “do this / don’t do this”.', 'The release decision'],
+        ['RCTs', 'Single experiments: the raw data', 'one person’s review of a restaurant'],
+        ['Systematic reviews', 'Find every trial and combine the numbers. Cochrane = the strictest reviewers.', 'reading all the reviews and averaging them'],
+        ['Guidelines', 'Expert panels turn the reviews into “do this / don’t do this”.', 'a trusted friend telling you where to eat'],
       ] },
       { type: 'memory', title: 'Memory trick: the evidence layers', sentence: 'Real Science Grows', items: [
         ['R', 'RCTs', 'the experiments'],
@@ -138,7 +138,7 @@ export const STAGES = [
       ] },
     ],
     quiz: [
-      { q: 'Why are patients split into groups at random?', options: ['To save money', 'So both groups are alike, and any difference comes from the treatment', 'Because doctors can’t decide', 'It’s faster'], a: 1, why: 'Randomising spreads age, weight and motivation evenly, just like an A/B test.' },
+      { q: 'Why are patients split into groups at random?', options: ['To save money', 'So both groups are alike, and any difference comes from the treatment', 'Because doctors can’t decide', 'It’s faster'], a: 1, why: 'Randomising spreads age, weight and motivation evenly, like shuffling cards before dealing two fair hands.' },
       { q: 'Why is exercise hard to test against a fake version?', options: ['Exercise is too cheap', 'People know they are exercising, so it can’t be blinded', 'Gyms don’t allow it', 'It’s too dangerous'], a: 1, why: 'You can’t fake exercise without people noticing.' },
       { q: '“Real Science Grows” stands for…', options: ['Rest, Sleep, Grow', 'RCT, Systematic review, Guideline', 'Rehab, Surgery, GRADE', 'Running, Swimming, Gym'], a: 1, why: 'Evidence builds from trials, to reviews, to guidelines.' },
       { q: 'Who decides the GRADE certainty rating?', options: ['Patients', 'The researchers writing the review, using fixed rules', 'Drug companies', 'Hospitals'], a: 1, why: 'Reviewers follow a set rulebook and downgrade for each problem.' },
@@ -161,7 +161,7 @@ export const STAGES = [
       ] },
       { type: 'talk', title: 'Real vs noticeable: the MCID', text: [
         'MCID = the smallest change a patient actually notices. For pain it’s about 10–15 points.',
-        '4 points is real in the data, but nobody feels it, like a page loading 2 ms faster. 13 points is right at the “yes, I notice” line.',
+        '4 points is real in the data, but nobody feels it, like a cup of tea that’s one degree cooler. 13 points is right at the “yes, I notice” line.',
       ] },
       { type: 'memory', title: 'Memory trick: the measuring tools', sentence: 'Very Wise Kids Score Six', items: [
         ['V', 'VAS / NRS', '“rate your pain” 0–100 or 0–10'],
@@ -254,7 +254,7 @@ export const STAGES = [
     tagline: 'Education, tai chi, pools and apps',
     card: { cn: '太极拳', pinyin: 'tàijíquán', en: 'Tai chi', fact: 'Every Wise Elder: Exercise, Weight loss, Education.' },
     slides: [
-      { type: 'talk', title: 'Education: the user manual', text: [
+      { type: 'talk', title: 'Education: getting to know your knee', text: [
         'Education means teaching patients what OA is and how to manage it. On its own it barely changes pain.',
         'But many patients think exercise will “wear out” the knee, so they rest it, which makes it worse. Education fixes that belief and keeps them moving. Europe’s guideline ranks it number 1.',
       ] },
@@ -275,7 +275,7 @@ export const STAGES = [
       { type: 'pyramid', title: 'Together these make the core' },
     ],
     quiz: [
-      { q: 'Why is education a core treatment if it barely helps alone?', options: ['It’s cheap', 'It fixes false beliefs and keeps people exercising and losing weight', 'Doctors like talking', 'It reduces pain by 50%'], a: 1, why: 'Like a user manual: little alone, but it makes the rest work.' },
+      { q: 'Why is education a core treatment if it barely helps alone?', options: ['It’s cheap', 'It fixes false beliefs and keeps people exercising and losing weight', 'Doctors like talking', 'It reduces pain by 50%'], a: 1, why: 'Like a map: it doesn’t walk for you, but it keeps you on the right road.' },
       { q: '“Every Wise Elder” stands for…', options: ['Exercise, Weight loss, Education', 'Eat, Walk, Exercise', 'Elbow, Wrist, Elbow', 'Electro, Water, Exercise'], a: 0, why: 'The core three treatments.' },
       { q: 'Why did the US guideline downgrade tai chi?', options: ['It stopped working', 'Most studies are small, so certainty is low', 'It’s dangerous', 'It’s too popular'], a: 1, why: 'Lower certainty, not lower benefit.' },
     ],

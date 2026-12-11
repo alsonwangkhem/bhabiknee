@@ -76,7 +76,7 @@ export function Pain() {
 
 function rnd(seed) { let x = seed; return () => (x = (x * 9301 + 49297) % 233280) / 233280 }
 
-export function ABTest() {
+export function ABTest({ s }) {
   const people = useMemo(() => { const r = rnd(7); return Array.from({ length: 24 }, (_, i) => ({ id: i, h: 0.6 + r() * 0.5, c: ['#ffd1e3', '#e6dcff', '#ffe7c7', '#d9f3ff'][i % 4] })) }, [])
   const [step, setStep] = useState(0)
   const order = useMemo(() => { const r = rnd(42); return [...people].sort(() => r() - 0.5) }, [people])
@@ -84,7 +84,7 @@ export function ABTest() {
   const dot = p => <span key={p.id} className="dot" style={{ background: p.c, transform: `scale(${p.h})` }} />
   return (
     <div className="ab">
-      <h2>The RCT is an A/B test on patients</h2>
+      <h2>{s.title}</h2>
       {step === 0 && <><p>24 people with knee OA sign up. Different ages, weights and moods.</p><div className="pool">{people.map(dot)}</div>
         <button type="button" className="go" onClick={() => setStep(1)}>Randomise them</button></>}
       {step >= 1 && <>
@@ -94,7 +94,7 @@ export function ABTest() {
           <div className="grp ctrl"><b>Group B: control</b><div className="pool">{B.map(dot)}</div>{step === 2 && <div className="res"><i style={{ width: '55%' }} />Avg pain 55</div>}</div>
         </div>
         {step === 1 ? <button type="button" className="go" onClick={() => setStep(2)}>Fast-forward 12 weeks</button>
-          : <p className="win"><Sparkle size={14} /> Group A hurts 13 points less. The control group (B) is the baseline, just like the “A” variant in a product test.</p>}
+          : <p className="win"><Sparkle size={14} /> Group A hurts 13 points less. Group B, the “control” group, shows what would have happened without exercise, so we can see what the exercise itself did.</p>}
       </>}
     </div>
   )
