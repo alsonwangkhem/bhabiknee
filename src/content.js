@@ -80,7 +80,7 @@ export const STAGES = [
       ] },
       { type: 'talk', title: 'So doctors start with rehab', text: [
         'Rehabilitation = everything except pills and surgery: exercise, weight loss, education, physio machines, braces, acupuncture and more.',
-        'There are lots of options, and they aren’t equally good. That’s exactly her research question.',
+        'There are lots of options, and they aren’t equally good. That’s exactly your research question.',
       ] },
       { type: 'memory', title: 'PICO: shape the question', sentence: 'Who? What? Versus what? So what?', items: [
         ['P', 'Population', 'Who? Adults with knee OA'],
@@ -97,7 +97,7 @@ export const STAGES = [
     quiz: [
       { q: 'Why is rehab the first-line treatment?', options: ['It’s the most expensive', 'No cure pill, painkillers only mask pain, and surgery is a last resort', 'Doctors don’t like surgery', 'Patients prefer it'], a: 1, why: 'The three dead ends: no disease-modifying drug, NSAIDs only mask pain, TKA is major surgery.' },
       { q: 'In PICO, “Versus what?” is which letter?', options: ['P', 'I', 'C', 'O'], a: 2, why: 'C = Comparison: what the treatment is tested against.' },
-      { q: 'Which is NOT one of the three outcomes (Pain, Fun, Life)?', options: ['Pain', 'Physical function', 'Quality of life', 'Cartilage thickness'], a: 3, why: 'She judges pain, physical function and quality of life, not X-ray changes.' },
+      { q: 'Which is NOT one of the three outcomes (Pain, Fun, Life)?', options: ['Pain', 'Physical function', 'Quality of life', 'Cartilage thickness'], a: 3, why: 'You judge pain, physical function and quality of life, not X-ray changes.' },
     ],
   },
   {
